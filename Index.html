@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HelpHub</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f2f2f2;
+}
+
+/* Header */
+
+header{
+background:#2f74d0;
+color:white;
+text-align:center;
+padding:25px;
+font-size:28px;
+}
+
+/* Articles */
+
+.container{
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+button{
+background:#2f74d0;
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* Article full page */
+
+.article{
+display:none;
+background:white;
+padding:20px;
+margin:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Chat Button */
+
+.chat-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+}
+
+/* Chat Box */
+
+#chatBox{
+display:none;
+position:fixed;
+bottom:80px;
+right:20px;
+width:280px;
+background:white;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+padding:15px;
+}
+
+/* Messages */
+
+#messages{
+height:200px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:6px;
+margin-bottom:10px;
+}
+
+/* User message */
+
+.user{
+background:#2f74d0;
+color:white;
+padding:8px 12px;
+border-radius:15px;
+max-width:70%;
+align-self:flex-end;
+}
+
+/* Bot message */
+
+.bot{
+background:#e5e5e5;
+color:black;
+padding:8px 12px;
+border-radius:15px;
+max-width:70%;
+align-self:flex-start;
+}
+
+/* Input */
+
+#userInput{
+width:70%;
+padding:6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+HelpHub
+</header>
+
+<div class="container">
+
+<h2 style="text-align:center;">Helpful Articles</h2>
+
+<div class="card">
+<h3>Study Tips for Students</h3>
+<p>Learn simple ways to study better.</p>
+<button onclick="openArticle('study')">Read More</button>
+</div>
+
+<div class="card">
+<h3>Game Tips</h3>
+<p>Improve your gaming skills.</p>
+<button onclick="openArticle('game')">Read More</button>
+</div>
+
+<div class="card">
+<h3>Life Motivation</h3>
+<p>Stay positive and achieve goals.</p>
+<button onclick="openArticle('life')">Read More</button>
+</div>
+
+</div>
+
+<!-- Articles -->
+
+<div id="study" class="article">
+<h2>Study Tips</h2>
+<p>1. Study in short sessions.</p>
+<p>2. Remove distractions.</p>
+<p>3. Review notes daily.</p>
+<p>4. Practice past questions.</p>
+<button onclick="closeArticle()">Close</button>
+</div>
+
+<div id="game" class="article">
+<h2>Game Tips</h2>
+<p>1. Practice regularly.</p>
+<p>2. Learn strategies.</p>
+<p>3. Watch professional players.</p>
+<p>4. Improve reaction speed.</p>
+<button onclick="closeArticle()">Close</button>
+</div>
+
+<div id="life" class="article">
+<h2>Life Motivation</h2>
+<p>1. Set small goals.</p>
+<p>2. Stay positive.</p>
+<p>3. Learn new skills.</p>
+<p>4. Never give up.</p>
+<button onclick="closeArticle()">Close</button>
+</div>
+
+<!-- Chat button -->
+
+<button class="chat-btn" onclick="toggleChat()">Chat</button>
+
+<!-- Chat box -->
+
+<div id="chatBox">
+
+<div id="messages"></div>
+
+<input id="userInput" placeholder="Ask something">
+<button onclick="sendMessage()">Send</button>
+
+</div>
+
+<script>
+
+/* Article functions */
+
+function openArticle(id){
+document.getElementById(id).style.display="block";
+}
+
+function closeArticle(){
+
+var articles=document.querySelectorAll(".article");
+
+articles.forEach(function(a){
+a.style.display="none";
+});
+
+}
+
+/* Chat open/close */
+
+function toggleChat(){
+
+var chat=document.getElementById("chatBox");
+
+if(chat.style.display==="block"){
+chat.style.display="none";
+}else{
+chat.style.display="block";
+}
+
+}
+
+/* Send message */
+
+function sendMessage(){
+
+var input=document.getElementById("userInput");
+var messages=document.getElementById("messages");
+
+var text=input.value;
+
+if(text.trim()==="") return;
+
+messages.innerHTML+="<div class='user'>"+text+"</div>";
+
+var reply=getBotReply(text);
+
+setTimeout(function(){
+
+messages.innerHTML+="<div class='bot'>"+reply+"</div>";
+
+messages.scrollTop=messages.scrollHeight;
+
+},500);
+
+input.value="";
+
+}
+
+/* Chatbot knowledge */
+
+function getBotReply(input){
+
+input=input.toLowerCase();
+
+var knowledge={
+
+"hello":"Hello! Welcome to HelpHub.",
+"hi":"Hi there!",
+"study":"Try studying in short sessions and review daily.",
+"exam":"Make a study schedule and practice past papers.",
+"game":"Practice regularly and learn strategies.",
+"life":"Set small goals and stay positive.",
+"motivation":"Stay consistent and believe in yourself."
+
+};
+
+for(var key in knowledge){
+
+if(input.includes(key)){
+return knowledge[key];
+}
+
+}
+
+return "Sorry, I don't understand that yet.";
+
+}
+
+</script>
+
+</body>
+</html>
